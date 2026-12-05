@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abfallkalender</title>
+  <meta name="description" content="Abfallkalender mit Erinnerungen – wann welche Tonne raus muss.">
+  <meta name="theme-color" content="#1f7a4d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Abfall">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Abfallkalender</h1>
+    <button id="bell" class="icon-btn" aria-label="Erinnerungen"></button>
+  </header>
+
+  <main>
+    <section id="hero" class="hero" aria-live="polite"></section>
+
+    <section id="view-list" class="view">
+      <h2 class="section-title">Nächste Termine</h2>
+      <div id="list"></div>
+    </section>
+
+    <section id="view-cal" class="view" hidden>
+      <div class="cal-head">
+        <button class="icon-btn" data-action="cal-prev" aria-label="Vorheriger Monat">‹</button>
+        <h2 id="cal-title"></h2>
+        <button class="icon-btn" data-action="cal-next" aria-label="Nächster Monat">›</button>
+      </div>
+      <div id="cal" class="cal"></div>
+      <div id="legend" class="legend"></div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <div id="settings"></div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Ansicht">
+    <button data-view="list" class="active"><span aria-hidden="true">📋</span>Termine</button>
+    <button data-view="cal"><span aria-hidden="true">📅</span>Kalender</button>
+    <button data-view="settings"><span aria-hidden="true">⚙️</span>Einstellungen</button>
+  </nav>
+
+  <dialog id="dlg"><div id="dlg-body"></div></dialog>
+  <div id="toast" role="status"></div>
+  <input type="file" id="file-ics" accept=".ics,text/calendar" hidden>
+  <input type="file" id="file-json" accept=".json,application/json" hidden>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
