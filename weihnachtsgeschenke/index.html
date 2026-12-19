@@ -24,8 +24,8 @@ button{cursor:pointer}
 
 /* Kopfbereich */
 header{background:var(--pine);color:var(--snow);position:relative;overflow:hidden}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding:40px 0 34px;position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(clamp(22px,5vw,48px),env(safe-area-inset-left))}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding-block:48px 40px;position:relative;z-index:1}
 h1{font:400 clamp(38px,6vw,60px)/1.02 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.01em}
 h1 em{color:var(--gold)}
 .count{margin:12px 0 0;color:#cfe0d8;font-size:17px}
@@ -115,7 +115,7 @@ form.d input,form.d select,form.d textarea{min-height:46px;border:1px solid var(
 .toast button{border:0;background:#fff2;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
 .note{font-size:13px;color:var(--mute);margin-top:30px;text-align:center}
 
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 0 26px;gap:22px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:36px 30px;gap:24px}
 .tools{position:static}.tools .wrap{gap:8px}.seg{flex:1 1 auto}.seg button{flex:1;padding:8px 8px}.search{flex:1 1 140px}}
 @media(prefers-reduced-motion:no-preference){.flakes span{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(320px)}}}
 </style>
