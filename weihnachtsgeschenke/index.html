@@ -259,16 +259,20 @@ const coNames = () => [...new Set(gifts.flatMap(g => g.mit || []))].sort((a, b) 
 
 const num = v => { const n = parseFloat(String(v ?? "").replace(/\s|€/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(n) && n > 0 ? n : 0; };
 const eur = n => n.toLocaleString("de-DE", {style: "currency", currency: "EUR"});
-const payer = g => g.paidBy || ME;
+// Bezahlt von: eine oder mehrere Personen (ältere Einträge haben einen einzelnen Namen)
+const payers = g => { const v = g.paidBy; const a = Array.isArray(v) ? v.filter(Boolean) : v ? [v] : []; return a.length ? a : [ME]; };
+const onlyMe = g => { const a = payers(g); return a.length === 1 && a[0] === ME; };
+const andJoin = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " und " + a[a.length - 1];
+const splitC = (c, n) => { const base = Math.floor(c / n), rest = c - base * n; return Array.from({length: n}, (_, i) => base + (i < rest ? 1 : 0)); };
 const parts = g => [ME, ...(g.mit || []).filter(m => m !== ME)];
 // Salden in Cent: positiv = bekommt Geld, negativ = schuldet
 function balances(){
   const b = {}; const add = (n, c) => b[n] = (b[n] || 0) + c;
   gifts.forEach(g => {
     const c = Math.round(num(g.price) * 100); if (!c) return;
-    const ps = parts(g), base = Math.floor(c / ps.length); let rest = c - base * ps.length;
-    add(payer(g), c);
-    ps.forEach(n => { add(n, -(base + (rest > 0 ? 1 : 0))); rest--; });
+    const pay = payers(g), ps = parts(g);
+    splitC(c, pay.length).forEach((x, i) => add(pay[i], x));
+    splitC(c, ps.length).forEach((x, i) => add(ps[i], -x));
   });
   payments.forEach(x => { const c = Math.round(num(x.amount) * 100); add(x.from, c); add(x.to, -c); });
   Object.keys(b).forEach(k => { if (!b[k]) delete b[k]; });
@@ -305,7 +309,7 @@ function giftRow(g, sub){
     <button class="gt" data-act="hidden" aria-label="Verborgenes Geschenk"><span class="t"><span class="hid" style="width:${w}%"></span></span>${sub ? `<small>für ${esc(sub)}</small>` : ""}</button></li>`;
   }
   const mit = (g.mit || []).map(m => `<span class="chip with">mit ${esc(m)}</span>`).join("");
-  const extra = [g.price ? `<span>${esc(g.price)} €</span>` : "", g.price && payer(g) !== ME ? `<span>bezahlt von ${esc(payer(g))}</span>` : "", g.note ? `<span>${esc(g.note)}</span>` : ""].join("");
+  const extra = [g.price ? `<span>${esc(g.price)} €</span>` : "", g.price && !onlyMe(g) ? `<span>bezahlt von ${esc(andJoin(payers(g).map(n => n === ME ? "mir" : n)))}</span>` : "", g.note ? `<span>${esc(g.note)}</span>` : ""].join("");
   return `<li class="g s${g.status}" data-g="${esc(g.id)}">
     <button class="st s${g.status}" data-act="cycle" aria-label="Status: ${STATUS[g.status]} – weiter schalten" title="${STATUS[g.status]}">${ICONS[g.status]}</button>
     <button class="gt" data-act="edit"><span class="t">${esc(g.title)}</span>${sub ? `<small>für ${esc(sub)}</small>` : ""}
@@ -345,13 +349,19 @@ function renderCo(){
     ${html ? `<div class="grid cogrid">${html}</div>` : `<p class="none">Nichts gefunden.</p>`}`;
 }
 
+function paidText(g){
+  const a = payers(g), sum = eur(num(g.price));
+  if (a.length === 1) return esc(who(a[0])) + (a[0] === ME ? " hast " : " hat ") + sum + " bezahlt";
+  const names = a.includes(ME) ? ["Du", ...a.filter(n => n !== ME)] : a;
+  return esc(andJoin(names)) + " haben " + sum + " bezahlt (je " + eur(num(g.price) / a.length) + ")";
+}
 function renderPay(){
   const b = balances(), tr = settle(b);
   const priced = gifts.filter(g => num(g.price));
   const total = priced.reduce((s, g) => s + num(g.price), 0);
   const mine = priced.reduce((s, g) => s + num(g.price) / parts(g).length, 0);
   const me = (b[ME] || 0) / 100;
-  const shared = priced.filter(g => (g.mit || []).length || payer(g) !== ME);
+  const shared = priced.filter(g => (g.mit || []).length || !onlyMe(g));
   const noPrice = gifts.filter(g => (g.mit || []).length && !num(g.price)).length;
   const max = Math.max(1, ...Object.values(b).map(Math.abs));
   const names = Object.keys(b).sort((x, y) => (x === ME ? -1 : y === ME ? 1 : x.localeCompare(y, "de")));
@@ -376,7 +386,7 @@ function renderPay(){
       <section class="card"><div class="ch"><h2>Gemeinsame Posten</h2><span class="pill">${shared.length}</span></div>
         ${shared.length ? `<ul>${shared.map(g => { const n = parts(g).length;
           return `<li class="g" data-g="${esc(g.id)}"><button class="gt" data-act="${person(g.personId)?.hidden ? "hidden" : "edit"}"><span class="t">${pname(g)}</span>
-            <span class="meta"><span>für ${esc(person(g.personId)?.name)}</span><span>${esc(who(payer(g)))} ${payer(g) === ME ? "hast" : "hat"} ${eur(num(g.price))} bezahlt</span><span>${n} Personen, je ${eur(num(g.price) / n)}</span></span></button></li>`; }).join("")}</ul>`
+            <span class="meta"><span>für ${esc(person(g.personId)?.name)}</span><span>${paidText(g)}</span><span>${n} Personen, je ${eur(num(g.price) / n)}</span></span></button></li>`; }).join("")}</ul>`
         : `<p class="ok-msg">Noch keine gemeinsamen Geschenke mit Preis.</p>`}
       </section>
       ${payments.length ? `<section class="card"><div class="ch"><h2>Erledigte Zahlungen</h2></div><ul>
@@ -420,12 +430,14 @@ function openGift(g){
     <label>Notiz<textarea id="fN" rows="2">${esc(g.note)}</textarea></label>
     <div class="acts"><button type="button" class="btn ghost del" data-d="del">Löschen</button>
       <span style="display:flex;gap:8px"><button type="button" class="btn ghost" data-d="x">Abbrechen</button><button class="btn" value="ok">Speichern</button></span></div>`;
-  draft.paidBy = payer(g);
+  draft.paidBy = payers(g);
   const drawPay = () => {
     const opts = parts(draft);
-    if (!opts.includes(draft.paidBy)) draft.paidBy = ME;
-    $("payBox").innerHTML = `<label style="margin-bottom:6px">Bezahlt von</label><div class="cands">${opts.map(n => `<button type="button" data-y="${esc(n)}" aria-pressed="${draft.paidBy === n}">${esc(n)}</button>`).join("")}</div>
-      ${opts.length > 1 ? `<p class="hint" style="margin:6px 0 0">Wird gleichmäßig auf ${opts.length} Personen aufgeteilt (du + Mitschenker).</p>` : ""}`;
+    draft.paidBy = draft.paidBy.filter(n => opts.includes(n));
+    if (!draft.paidBy.length) draft.paidBy = [ME];
+    const k = draft.paidBy.length;
+    $("payBox").innerHTML = `<p style="margin:0 0 6px;font-size:14px;color:var(--mute)">Bezahlt von <span style="font-size:13px">(mehrere möglich)</span></p><div class="cands">${opts.map(n => `<button type="button" data-y="${esc(n)}" aria-pressed="${draft.paidBy.includes(n)}">${esc(n)}</button>`).join("")}</div>
+      ${opts.length > 1 || k > 1 ? `<p class="hint" style="margin:6px 0 0">${k === 2 ? "Beide haben je die Hälfte bezahlt. " : k > 2 ? `${k} Personen haben zu gleichen Teilen bezahlt. ` : ""}${opts.length > 1 ? `Geteilt wird gleichmäßig auf ${opts.length} Personen (du + Mitschenker).` : ""}</p>` : ""}`;
   };
   drawPay();
   $("dlg").showModal();
@@ -435,7 +447,7 @@ function openGift(g){
     if (s) { draft.status = +s.dataset.s; $("form").querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", b === s)); }
     if (m) { const n = m.dataset.m; draft.mit = draft.mit.includes(n) ? draft.mit.filter(x => x !== n) : [...draft.mit, n]; m.setAttribute("aria-pressed", draft.mit.includes(n)); drawPay(); }
     const y = e.target.closest("[data-y]");
-    if (y) { draft.paidBy = y.dataset.y; drawPay(); }
+    if (y) { const n = y.dataset.y; draft.paidBy = draft.paidBy.includes(n) ? draft.paidBy.filter(x => x !== n) : [...draft.paidBy, n]; drawPay(); }
     if (d && d.dataset.d === "x") $("dlg").close();
     if (d && d.dataset.d === "del") { const old = gifts.find(x => x.id === g.id); $("dlg").close(); drop("gifts", g.id); toast(`„${old.title}“ gelöscht`, () => put("gifts", old)); }
   };
@@ -534,7 +546,7 @@ $("addP").onclick = () => openPerson(null);
 
 addEventListener("claude:export", e => e.detail.setRows("#view", [...people].sort(sortO).flatMap(p => {
   const gs = giftsOf(p.id);
-  return gs.length ? gs.map(g => ({Person: p.name, Geschenk: g.title, Stand: STATUS[g.status], "Schenkt mit": (g.mit || []).join(", "), "Preis (€)": g.price || "", "Bezahlt von": g.price ? payer(g) : "", Notiz: g.note || ""}))
+  return gs.length ? gs.map(g => ({Person: p.name, Geschenk: g.title, Stand: STATUS[g.status], "Schenkt mit": (g.mit || []).join(", "), "Preis (€)": g.price || "", "Bezahlt von": g.price ? payers(g).join(", ") : "", Notiz: g.note || ""}))
     : [{Person: p.name, Geschenk: "", Stand: "", "Schenkt mit": "", "Preis (€)": "", "Bezahlt von": "", Notiz: ""}];
 })));
 
