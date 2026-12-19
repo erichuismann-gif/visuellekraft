@@ -1,0 +1,16 @@
+{
+  "name": "weihnachtsgeschenke-android",
+  "private": true,
+  "description": "Android-Hülle (Capacitor) für die Weihnachtsgeschenke-App",
+  "scripts": {
+    "prepare-android": "bash build.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "7.6.11"
+  }
+}

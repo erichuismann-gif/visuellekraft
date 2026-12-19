@@ -1,0 +1,8 @@
+{
+  "appId": "de.visuellekraft.geschenke",
+  "appName": "Geschenke",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0e2b23"
+  }
+}
