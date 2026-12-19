@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsgeschenke 2026</title>
+<meta name="claude:search" content="Eine Geschenkeliste für Weihnachten: pro Person sieht man die geplanten Geschenke, ihren Stand (Idee, besorgt, verpackt) und wer mitschenkt. Geschenke abhaken, hinzufügen, bearbeiten und nach Mitschenkern gruppieren. Minimalistisches Design in Tannengrün, Weiß und Rot mit Countdown bis Heiligabend. Ähnlich einer Wunschliste oder Checkliste.">
+<meta name="theme-color" content="#0e2b23">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2b23'/%3E%3Crect x='14' y='26' width='36' height='26' rx='3' fill='%23c8102e'/%3E%3Crect x='11' y='20' width='42' height='9' rx='2' fill='%23e33a4f'/%3E%3Crect x='29' y='20' width='6' height='32' fill='%23f3d68a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--pine:#0e2b23;--pine2:#163d32;--snow:#f4f1ea;
+--bg:light-dark(#ffffff,#0b1512);--card:light-dark(#ffffff,#11201b);--line:light-dark(#e7e4dc,#1f3a31);
+--ink:light-dark(#14201c,#eef2ef);--mute:light-dark(#6a736f,#93a39c);
+--red:light-dark(#c8102e,#ff5a6e);--gold:#e6c36a;--soft:light-dark(#f6f4ef,#0f1d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* Kopfbereich */
+header{background:var(--pine);color:var(--snow);position:relative;overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding:40px 0 34px;position:relative;z-index:1}
+h1{font:400 clamp(38px,6vw,60px)/1.02 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.01em}
+h1 em{color:var(--gold)}
+.count{margin:12px 0 0;color:#cfe0d8;font-size:17px}
+.count b{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2a5446;border-radius:14px;overflow:hidden}
+.stats div{background:var(--pine2);padding:14px 16px}
+.stats strong{display:block;font:400 34px/1 "Instrument Serif",serif;color:#fff}
+.stats span{font-size:13px;color:#b9cfc5}
+.side{display:grid;gap:12px}
+.bar{height:8px;border-radius:9px;background:#28493e;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .b1{background:var(--gold)}.bar .b2{background:#ff6b7d}
+.legend{display:flex;gap:18px;font-size:13px;color:#b9cfc5;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.flakes{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.flakes span{position:absolute;color:#fff;font-size:10px;opacity:.6}
+
+/* Werkzeugleiste */
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;min-height:38px;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002;font-weight:600}
+.search{flex:1 1 180px;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:0 16px;font-size:16px}
+.btn{min-height:44px;border:0;border-radius:999px;padding:0 18px;background:var(--red);color:#fff;font-weight:600;font-size:15px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+
+/* Karten */
+main{padding:24px 0 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px}
+.card.donecard{background:var(--soft)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;background:var(--pine2)}
+.ch h2{font:400 26px/1.1 "Instrument Serif",serif;margin:0;flex:1;overflow-wrap:anywhere}
+.pill{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.pill.ok{background:#1f6b4f;color:#fff;border-color:transparent}
+.more{border:0;background:none;width:36px;height:36px;border-radius:50%;color:var(--mute);font-size:20px;line-height:1}
+.more:hover{background:var(--soft)}
+ul{list-style:none;margin:0;padding:0}
+li.g{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+li.g:first-child{border-top:0}
+.st{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;padding:0;margin-top:-2px}
+.st svg{width:16px;height:16px}
+.st.s1{border-color:var(--gold);background:var(--gold);color:#3a2b00}
+.st.s2{border-color:var(--red);background:var(--red);color:#fff}
+.gt{flex:1;border:0;background:none;text-align:left;padding:0;min-height:28px}
+.gt .t{display:block}
+.g.s2 .gt .t{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:13px;color:var(--ink)}
+.chip.with::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.empty{color:var(--red);font-size:14px;padding:6px 0 8px;font-style:italic}
+.add{display:flex;gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.add input{flex:1;border:0;background:none;min-height:40px;font-size:16px;padding:0 4px}
+.add input::placeholder{color:var(--mute)}
+.add button{border:0;background:none;color:var(--red);font-weight:600;font-size:22px;width:40px;border-radius:50%}
+
+/* Mitschenker-Ansicht */
+.cogrid .card h2{font-size:24px}
+.cogrid li.g .gt small{display:block;color:var(--mute);font-size:13px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 18px}
+.none{text-align:center;color:var(--mute);padding:50px 0}
+
+/* Dialog */
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100% - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0b1a1599;backdrop-filter:blur(3px)}
+form.d{padding:22px;display:grid;gap:14px}
+form.d h3{font:400 30px/1.1 "Instrument Serif",serif;margin:0}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+form.d input,form.d select,form.d textarea{min-height:46px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sts{display:flex;gap:6px}
+.sts button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:12px;font-size:14px}
+.sts button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.cands{display:flex;flex-wrap:wrap;gap:6px}
+.cands button{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 10px;font-size:13px;min-height:32px}
+.cands button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.acts{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.acts .del{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pine);color:#fff;padding:10px 10px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0004;z-index:20;font-size:15px}
+.toast button{border:0;background:#fff2;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:30px;text-align:center}
+
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 0 26px;gap:22px}
+.tools{position:static}.tools .wrap{gap:8px}.seg{flex:1 1 auto}.seg button{flex:1;padding:8px 8px}.search{flex:1 1 140px}}
+@media(prefers-reduced-motion:no-preference){.flakes span{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(320px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="flakes" id="flakes" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div>
+      <h1>Weihnachts&shy;geschenke <em>2026</em></h1>
+      <p class="count" id="count">Wird geladen …</p>
+    </div>
+    <div class="side">
+     <div class="stats">
+      <div><strong id="nP">–</strong><span>Personen</span></div>
+      <div><strong id="nG">–</strong><span>Geschenke</span></div>
+      <div><strong id="nO">–</strong><span>noch offen</span></div>
+     </div>
+      <div class="bar" id="bar"><i class="b1"></i><i class="b2"></i></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>besorgt</span><span><i style="background:#ff6b7d"></i>verpackt</span><span><i style="background:#28493e;outline:1px solid #4b7768"></i>nur Idee</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Ansicht">
+      <button id="vP" aria-pressed="true">Personen</button>
+      <button id="vC" aria-pressed="false">Mitschenker</button>
+    </div>
+    <div class="seg" role="group" aria-label="Filter">
+      <button data-f="all" aria-pressed="true">Alle</button>
+      <button data-f="open" aria-pressed="false">Offen</button>
+      <button data-f="done" aria-pressed="false">Fertig</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Suchen …" aria-label="Suchen">
+    <button class="btn" id="addP">+ Person</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="view"></div>
+  <p class="note" id="mode"></p>
+</main>
+
+<dialog id="dlg"><form class="d" id="form" method="dialog"></form></dialog>
+<div id="toastBox"></div>
+
+<script>
+{
+// Startliste für den Modus ohne Claude-Datenbank (z. B. eigenes Hosting)
+const SEED = [
+  ["Oma",["Seife","Gewürz"]],["Birte",["Lotte Haken"]],["Jonas",["Notfall Set für Meister für unterwegs","Spiel Dinos"]],
+  ["Marieke",["Wormi","Kerzen","Filzset"]],["Marie",["Gewürz","Tasche"]],["Papa",["Ladegerät","Powerbank","Hülle"]],
+  ["Mama",["Karten Eventim"]],["Julie",["Pulli","Geld"]],["Herbert",["Karten für Musical"]],["Laura",["Film"]],
+  ["Marita",["Karten für Musical"]],["Andre",[]],["Ricarda",[]],["Vicky",[]]
+];
+const LS = "weihnachtsgeschenke-2026";
+const STATUS = ["Idee","Besorgt","Verpackt"];
+const ICONS = ["",
+  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
+  '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="6" width="12" height="3" rx=".6"/><rect x="3" y="9" width="10" height="5.5" rx=".6"/><rect x="7.1" y="6" width="1.8" height="8.5" fill="#fff" opacity=".85"/><path d="M8 6C6 2.5 3.5 3.5 4.6 5.4 5.2 6 8 6 8 6zm0 0c2-3.5 4.5-2.5 3.4-.6C10.8 6 8 6 8 6z"/></svg>'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const AV = ["#163d32","#8a1c2b","#7a5a12","#1e4d6b","#4d3a6b","#2f5d3a","#6b3a1e"];
+
+let people = [], gifts = [];
+let view = "p", filter = "all", query = "";
+let db = null, mode = "local";
+
+/* ---------- Speicher ---------- */
+const local = {
+  load(){
+    try { const d = JSON.parse(localStorage.getItem(LS)); if (d && d.people) return d; } catch {}
+    const p = [], g = [];
+    SEED.forEach(([name, list], i) => { const id = uid(); p.push({id, name, order: i});
+      list.forEach((t, j) => g.push({id: uid(), personId: id, title: t, status: 0, mit: [], price: "", note: "", order: j})); });
+    return {people: p, gifts: g};
+  },
+  save(){ try { localStorage.setItem(LS, JSON.stringify({people, gifts})); } catch {} }
+};
+
+function put(kind, obj){
+  const arr = kind === "people" ? people : gifts;
+  const i = arr.findIndex(x => x.id === obj.id);
+  if (i < 0) arr.push(obj); else arr[i] = obj;
+  render();
+  if (mode === "db") { const {id, ...rest} = obj; db.doc(kind + "/" + id).set(rest).catch(fail); }
+  else local.save();
+}
+function drop(kind, id){
+  if (kind === "people") people = people.filter(x => x.id !== id); else gifts = gifts.filter(x => x.id !== id);
+  render();
+  if (mode === "db") db.doc(kind + "/" + id).delete().catch(fail);
+  else local.save();
+}
+function fail(e){ toast("Speichern fehlgeschlagen" + (e && e.message ? ": " + e.message : "")); }
+
+/* ---------- Hilfen ---------- */
+const sortO = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name || a.title).localeCompare(String(b.name || b.title), "de");
+const giftsOf = pid => gifts.filter(g => g.personId === pid).sort(sortO);
+const person = id => people.find(p => p.id === id);
+const match = (g, p) => {
+  if (filter === "open" && g.status > 0) return false;
+  if (filter === "done" && g.status === 0) return false;
+  if (!query) return true;
+  const hay = [g.title, g.note, (g.mit || []).join(" "), p ? p.name : ""].join(" ").toLowerCase();
+  return hay.includes(query);
+};
+const coNames = () => [...new Set(gifts.flatMap(g => g.mit || []))].sort((a, b) => a.localeCompare(b, "de"));
+
+function daysToEve(){
+  const n = new Date(); const t = new Date(n.getFullYear(), 11, 24);
+  if (n.getMonth() === 11 && n.getDate() > 26) t.setFullYear(t.getFullYear() + 1);
+  const a = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  return Math.round((t - a) / 864e5);
+}
+
+/* ---------- Darstellung ---------- */
+function giftRow(g, sub){
+  const mit = (g.mit || []).map(m => `<span class="chip with">mit ${esc(m)}</span>`).join("");
+  const extra = [g.price ? `<span>${esc(g.price)} €</span>` : "", g.note ? `<span>${esc(g.note)}</span>` : ""].join("");
+  return `<li class="g s${g.status}" data-g="${esc(g.id)}">
+    <button class="st s${g.status}" data-act="cycle" aria-label="Status: ${STATUS[g.status]} – weiter schalten" title="${STATUS[g.status]}">${ICONS[g.status]}</button>
+    <button class="gt" data-act="edit"><span class="t">${esc(g.title)}</span>${sub ? `<small>für ${esc(sub)}</small>` : ""}
+      ${mit || extra ? `<span class="meta">${mit}${extra}</span>` : ""}</button></li>`;
+}
+
+function renderPeople(){
+  const ps = [...people].sort(sortO);
+  const cards = ps.map((p, i) => {
+    const all = giftsOf(p.id), shown = all.filter(g => match(g, p));
+    const nameHit = query && p.name.toLowerCase().includes(query);
+    if ((filter !== "all" || query) && !shown.length && !(nameHit && filter === "all")) return "";
+    const list = nameHit && !shown.length ? all : shown;
+    const done = all.length && all.every(g => g.status > 0);
+    const pill = !all.length ? "" : done ? `<span class="pill ok">fertig</span>` : `<span class="pill">${all.filter(g => g.status > 0).length}/${all.length}</span>`;
+    return `<section class="card${done ? " donecard" : ""}" data-p="${esc(p.id)}">
+      <div class="ch"><span class="av" style="background:${AV[i % AV.length]}">${esc(p.name.slice(0, 1).toUpperCase())}</span>
+        <h2>${esc(p.name)}</h2>${pill}<button class="more" data-act="person" aria-label="${esc(p.name)} bearbeiten">⋯</button></div>
+      ${all.length ? `<ul>${list.map(g => giftRow(g)).join("")}</ul>` : `<p class="empty">Noch keine Idee</p>`}
+      <form class="add" data-act="add"><input name="t" placeholder="Geschenk hinzufügen" aria-label="Geschenk für ${esc(p.name)} hinzufügen" autocomplete="off"><button aria-label="Hinzufügen">+</button></form>
+    </section>`;
+  }).join("");
+  return cards ? `<div class="grid">${cards}</div>` : `<p class="none">Nichts gefunden.</p>`;
+}
+
+function renderCo(){
+  const names = coNames();
+  const groups = names.map(n => ({n, list: gifts.filter(g => (g.mit || []).includes(n) && match(g, person(g.personId)))}))
+    .filter(x => x.list.length);
+  const solo = gifts.filter(g => !(g.mit || []).length && match(g, person(g.personId)));
+  const card = (title, sub, list) => `<section class="card"><div class="ch"><h2>${esc(title)}</h2><span class="pill">${list.length}</span></div>
+    ${sub ? `<p class="hint" style="margin:0 0 6px">${sub}</p>` : ""}
+    <ul>${list.sort((a, b) => sortO(person(a.personId) || {}, person(b.personId) || {})).map(g => giftRow(g, person(g.personId)?.name)).join("")}</ul></section>`;
+  const html = groups.map(x => card("mit " + x.n, "", x.list)).join("") + (solo.length ? card("Allein", "Geschenke ohne Mitschenker", solo) : "");
+  return `<p class="hint">${names.length ? "Hier siehst du, was du mit wem zusammen schenkst." : "Noch kein Mitschenker eingetragen. Tippe auf ein Geschenk und wähle unter „Wer schenkt mit?“ Namen aus."}</p>
+    ${html ? `<div class="grid cogrid">${html}</div>` : `<p class="none">Nichts gefunden.</p>`}`;
+}
+
+function render(){
+  const focus = document.activeElement;
+  const keep = focus && focus.name === "t" ? focus.closest(".card")?.dataset.p : null;
+  const keepVal = keep ? focus.value : "";
+  $("view").innerHTML = view === "p" ? renderPeople() : renderCo();
+  if (keep) { const inp = document.querySelector(`.card[data-p="${CSS.escape(keep)}"] input[name=t]`); if (inp) { inp.value = keepVal; inp.focus(); } }
+
+  const total = gifts.length, s1 = gifts.filter(g => g.status === 1).length, s2 = gifts.filter(g => g.status === 2).length;
+  const noIdea = people.filter(p => !giftsOf(p.id).length).length;
+  $("nP").textContent = people.length; $("nG").textContent = total; $("nO").textContent = total - s1 - s2;
+  const bar = $("bar").children; bar[0].style.width = total ? s1 / total * 100 + "%" : 0; bar[1].style.width = total ? s2 / total * 100 + "%" : 0;
+  const d = daysToEve();
+  const when = d === 0 ? "<b>Heute ist Heiligabend!</b>" : d === 1 ? "Noch <b>1 Tag</b> bis Heiligabend" : d < 0 || d > 40 ? "Frohe Weihnachten" : `Noch <b>${d} Tage</b> bis Heiligabend`;
+  $("count").innerHTML = when + (noIdea ? ` · für <b>${noIdea}</b> ${noIdea === 1 ? "Person" : "Personen"} fehlt noch eine Idee` : total ? " · für alle ist etwas dabei" : "");
+}
+
+/* ---------- Dialoge ---------- */
+let draft = null;
+function openGift(g){
+  draft = {...g, mit: [...(g.mit || [])]};
+  const p = person(g.personId);
+  const cands = [...new Set([...coNames(), ...people.map(x => x.name)])].filter(n => n !== p?.name);
+  $("form").innerHTML = `<h3>Geschenk für ${esc(p?.name)}</h3>
+    <label>Was?<input id="fT" value="${esc(g.title)}" required autocomplete="off"></label>
+    <div><label style="margin-bottom:6px">Stand</label><div class="sts">${STATUS.map((s, i) => `<button type="button" data-s="${i}" aria-pressed="${g.status === i}">${s}</button>`).join("")}</div></div>
+    <div><label for="fM" style="margin-bottom:6px">Wer schenkt mit?</label>
+      <div class="cands" id="cands">${cands.map(n => `<button type="button" data-m="${esc(n)}" aria-pressed="${draft.mit.includes(n)}">${esc(n)}</button>`).join("")}</div>
+      <input id="fM" placeholder="Anderen Namen eintippen + Enter" autocomplete="off" style="margin-top:8px;width:100%"></div>
+    <div class="row"><label>Preis (€)<input id="fP" inputmode="decimal" value="${esc(g.price)}" autocomplete="off"></label>
+      <label>Für<select id="fW">${[...people].sort(sortO).map(x => `<option value="${esc(x.id)}"${x.id === g.personId ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label></div>
+    <label>Notiz<textarea id="fN" rows="2">${esc(g.note)}</textarea></label>
+    <div class="acts"><button type="button" class="btn ghost del" data-d="del">Löschen</button>
+      <span style="display:flex;gap:8px"><button type="button" class="btn ghost" data-d="x">Abbrechen</button><button class="btn" value="ok">Speichern</button></span></div>`;
+  $("dlg").showModal();
+  $("fT").focus();
+  $("form").onclick = e => {
+    const s = e.target.closest("[data-s]"), m = e.target.closest("[data-m]"), d = e.target.closest("[data-d]");
+    if (s) { draft.status = +s.dataset.s; $("form").querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", b === s)); }
+    if (m) { const n = m.dataset.m; draft.mit = draft.mit.includes(n) ? draft.mit.filter(x => x !== n) : [...draft.mit, n]; m.setAttribute("aria-pressed", draft.mit.includes(n)); }
+    if (d && d.dataset.d === "x") $("dlg").close();
+    if (d && d.dataset.d === "del") { const old = gifts.find(x => x.id === g.id); $("dlg").close(); drop("gifts", g.id); toast(`„${old.title}“ gelöscht`, () => put("gifts", old)); }
+  };
+  $("fM").onkeydown = e => {
+    if (e.key !== "Enter") return; e.preventDefault();
+    const n = e.target.value.trim(); if (!n) return; e.target.value = "";
+    if (!draft.mit.includes(n)) draft.mit.push(n);
+    let b = [...$("cands").children].find(x => x.dataset.m === n);
+    if (!b) { $("cands").insertAdjacentHTML("beforeend", `<button type="button" data-m="${esc(n)}" aria-pressed="true">${esc(n)}</button>`); }
+    else b.setAttribute("aria-pressed", "true");
+  };
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    const t = $("fT").value.trim(); if (!t) return;
+    const pid = $("fW").value;
+    const moved = pid !== g.personId;
+    put("gifts", {...draft, title: t, price: $("fP").value.trim(), note: $("fN").value.trim(), personId: pid,
+      order: moved ? giftsOf(pid).length : draft.order});
+    $("dlg").close();
+  };
+}
+
+function openPerson(p){
+  const isNew = !p;
+  $("form").innerHTML = `<h3>${isNew ? "Neue Person" : esc(p.name)}</h3>
+    <label>Name<input id="fName" value="${esc(p?.name)}" required autocomplete="off"></label>
+    ${isNew ? "" : `<div class="row"><button type="button" class="btn ghost" data-d="up">↑ Nach oben</button><button type="button" class="btn ghost" data-d="down">↓ Nach unten</button></div>`}
+    <div class="acts">${isNew ? "<span></span>" : `<button type="button" class="btn ghost del" data-d="del">Person löschen</button>`}
+      <span style="display:flex;gap:8px"><button type="button" class="btn ghost" data-d="x">Abbrechen</button><button class="btn">Speichern</button></span></div>`;
+  $("dlg").showModal(); $("fName").focus();
+  $("form").onclick = e => {
+    const d = e.target.closest("[data-d]"); if (!d) return;
+    if (d.dataset.d === "x") $("dlg").close();
+    if (d.dataset.d === "del") {
+      const old = {...p}, oldG = giftsOf(p.id).map(g => ({...g}));
+      $("dlg").close(); oldG.forEach(g => drop("gifts", g.id)); drop("people", p.id);
+      toast(`${old.name} gelöscht`, () => { put("people", old); oldG.forEach(g => put("gifts", g)); });
+    }
+    if (d.dataset.d === "up" || d.dataset.d === "down") {
+      const ps = [...people].sort(sortO), i = ps.findIndex(x => x.id === p.id), j = i + (d.dataset.d === "up" ? -1 : 1);
+      if (j < 0 || j >= ps.length) return;
+      [ps[i], ps[j]] = [ps[j], ps[i]];
+      ps.forEach((x, k) => { if (x.order !== k) put("people", {...x, order: k}); });
+    }
+  };
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    const name = $("fName").value.trim(); if (!name) return;
+    if (isNew) put("people", {id: uid(), name, order: people.length ? Math.max(...people.map(x => x.order ?? 0)) + 1 : 0});
+    else put("people", {...p, name});
+    $("dlg").close();
+  };
+}
+
+let tt;
+function toast(msg, undo){
+  clearTimeout(tt);
+  $("toastBox").innerHTML = `<div class="toast" role="status"><span>${esc(msg)}</span>${undo ? `<button id="undo">Rückgängig</button>` : ""}</div>`;
+  if (undo) $("undo").onclick = () => { undo(); $("toastBox").innerHTML = ""; };
+  tt = setTimeout(() => $("toastBox").innerHTML = "", 6000);
+}
+
+/* ---------- Ereignisse ---------- */
+$("view").addEventListener("click", e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const li = a.closest("[data-g]"), card = a.closest("[data-p]");
+  if (a.dataset.act === "cycle") { const g = gifts.find(x => x.id === li.dataset.g); put("gifts", {...g, status: (g.status + 1) % 3}); }
+  if (a.dataset.act === "edit") openGift(gifts.find(x => x.id === li.dataset.g));
+  if (a.dataset.act === "person") openPerson(person(card.dataset.p));
+});
+$("view").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, pid = f.closest("[data-p]").dataset.p, t = f.t.value.trim(); if (!t) return;
+  f.t.value = "";
+  put("gifts", {id: uid(), personId: pid, title: t, status: 0, mit: [], price: "", note: "", order: giftsOf(pid).length});
+});
+$("vP").onclick = () => { view = "p"; $("vP").setAttribute("aria-pressed", true); $("vC").setAttribute("aria-pressed", false); render(); };
+$("vC").onclick = () => { view = "c"; $("vC").setAttribute("aria-pressed", true); $("vP").setAttribute("aria-pressed", false); render(); };
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+  filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+});
+$("q").oninput = e => { query = e.target.value.trim().toLowerCase(); render(); };
+$("addP").onclick = () => openPerson(null);
+
+addEventListener("claude:export", e => e.detail.setRows("#view", [...people].sort(sortO).flatMap(p => {
+  const gs = giftsOf(p.id);
+  return gs.length ? gs.map(g => ({Person: p.name, Geschenk: g.title, Stand: STATUS[g.status], "Schenkt mit": (g.mit || []).join(", "), "Preis (€)": g.price || "", Notiz: g.note || ""}))
+    : [{Person: p.name, Geschenk: "", Stand: "", "Schenkt mit": "", "Preis (€)": "", Notiz: ""}];
+})));
+
+// Schneeflocken
+$("flakes").innerHTML = Array.from({length: 26}, (_, i) =>
+  `<span style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;font-size:${6 + (i % 4) * 3}px;animation-duration:${14 + (i % 7) * 4}s;animation-delay:-${i * 1.7}s">✦</span>`).join("");
+
+/* ---------- Start ---------- */
+function startLocal(note){
+  mode = "local"; const d = local.load(); people = d.people; gifts = d.gifts; local.save(); render();
+  $("mode").textContent = note;
+}
+async function start(){
+  if (!window.claude || !window.claude.use) return startLocal("Die Liste wird auf diesem Gerät gespeichert.");
+  $("view").innerHTML = `<p class="none">Liste wird geladen …</p>`;
+  db = await window.claude.use("db").catch(() => null);
+  if (!db) return startLocal("Gerade ohne Synchronisierung: Änderungen bleiben nur in diesem Browser.");
+  mode = "db";
+  let got = {p: false, g: false};
+  const timer = setTimeout(() => { if (!got.p || !got.g) $("view").innerHTML = `<p class="none">Die Liste lädt gerade nicht. Bitte später noch einmal öffnen.</p>`; }, 10000);
+  const done = () => { if (got.p && got.g) { clearTimeout(timer); render(); } };
+  const err = e => { clearTimeout(timer); $("view").innerHTML = `<p class="none">Die Liste konnte nicht geladen werden${e && e.message ? ": " + esc(e.message) : ""}.</p>`; };
+  db.collection("people").onSnapshot(s => { people = s.docs.map(d => ({id: d.id, ...d.data()})); got.p = true; done(); }, err);
+  db.collection("gifts").onSnapshot(s => { gifts = s.docs.map(d => ({id: d.id, ...d.data(), mit: [...(d.data().mit || [])]})); got.g = true; done(); }, err);
+  $("mode").textContent = "Wird automatisch gespeichert und auf allen deinen Geräten synchronisiert.";
+}
+render();
+start();
+}
+</script>
+</body>
+</html>
