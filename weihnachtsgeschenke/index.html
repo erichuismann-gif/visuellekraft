@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weihnachtsgeschenke 2026</title>
-<meta name="claude:search" content="Eine Geschenkeliste für Weihnachten: pro Person sieht man die geplanten Geschenke, ihren Stand (Idee, besorgt, verpackt) und wer mitschenkt. Geschenke abhaken, hinzufügen, bearbeiten und nach Mitschenkern gruppieren. Minimalistisches Design in Tannengrün, Weiß und Rot mit Countdown bis Heiligabend. Ähnlich einer Wunschliste oder Checkliste.">
+<meta name="claude:search" content="Eine Geschenkeliste für Weihnachten: pro Person sieht man die geplanten Geschenke, ihren Stand (Idee, besorgt, verpackt) und wer mitschenkt. Geschenke abhaken, hinzufügen, bearbeiten, nach Mitschenkern gruppieren und pro Person per Augensymbol ausblenden. Minimalistisches Design in Tannengrün, Weiß und Rot mit Countdown bis Heiligabend. Ähnlich einer Wunschliste oder Checkliste.">
 <meta name="theme-color" content="#0e2b23">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2b23'/%3E%3Crect x='14' y='26' width='36' height='26' rx='3' fill='%23c8102e'/%3E%3Crect x='11' y='20' width='42' height='9' rx='2' fill='%23e33a4f'/%3E%3Crect x='29' y='20' width='6' height='32' fill='%23f3d68a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +64,11 @@ main{padding:24px 0 80px}
 .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
 .pill.ok{background:#1f6b4f;color:#fff;border-color:transparent}
 .more{border:0;background:none;width:36px;height:36px;border-radius:50%;color:var(--mute);font-size:20px;line-height:1}
-.more:hover{background:var(--soft)}
+.more:hover,.eye:hover{background:var(--soft)}
+.eye{border:0;background:none;width:36px;height:36px;border-radius:50%;color:var(--mute);display:grid;place-items:center;padding:0}
+.eye svg{width:20px;height:20px}
+.eye[aria-pressed=true]{color:var(--red)}
+.hid{display:inline-block;height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 14px);vertical-align:middle}
 ul{list-style:none;margin:0;padding:0}
 li.g{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 li.g:first-child{border-top:0}
@@ -175,6 +179,8 @@ const ICONS = ["",
   '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
   '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="6" width="12" height="3" rx=".6"/><rect x="3" y="9" width="10" height="5.5" rx=".6"/><rect x="7.1" y="6" width="1.8" height="8.5" fill="#fff" opacity=".85"/><path d="M8 6C6 2.5 3.5 3.5 4.6 5.4 5.2 6 8 6 8 6zm0 0c2-3.5 4.5-2.5 3.4-.6C10.8 6 8 6 8 6z"/></svg>'];
 
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.4 3.3M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -220,6 +226,7 @@ const match = (g, p) => {
   if (filter === "open" && g.status > 0) return false;
   if (filter === "done" && g.status === 0) return false;
   if (!query) return true;
+  if (p && p.hidden) return false;
   const hay = [g.title, g.note, (g.mit || []).join(" "), p ? p.name : ""].join(" ").toLowerCase();
   return hay.includes(query);
 };
@@ -234,6 +241,12 @@ function daysToEve(){
 
 /* ---------- Darstellung ---------- */
 function giftRow(g, sub){
+  if (person(g.personId)?.hidden) {
+    const w = 40 + (g.title.length * 7) % 45;
+    return `<li class="g s${g.status}" data-g="${esc(g.id)}">
+    <button class="st s${g.status}" data-act="cycle" aria-label="Status: ${STATUS[g.status]} – weiter schalten" title="${STATUS[g.status]}">${ICONS[g.status]}</button>
+    <button class="gt" data-act="hidden" aria-label="Verborgenes Geschenk"><span class="t"><span class="hid" style="width:${w}%"></span></span>${sub ? `<small>für ${esc(sub)}</small>` : ""}</button></li>`;
+  }
   const mit = (g.mit || []).map(m => `<span class="chip with">mit ${esc(m)}</span>`).join("");
   const extra = [g.price ? `<span>${esc(g.price)} €</span>` : "", g.note ? `<span>${esc(g.note)}</span>` : ""].join("");
   return `<li class="g s${g.status}" data-g="${esc(g.id)}">
@@ -251,9 +264,10 @@ function renderPeople(){
     const list = nameHit && !shown.length ? all : shown;
     const done = all.length && all.every(g => g.status > 0);
     const pill = !all.length ? "" : done ? `<span class="pill ok">fertig</span>` : `<span class="pill">${all.filter(g => g.status > 0).length}/${all.length}</span>`;
-    return `<section class="card${done ? " donecard" : ""}" data-p="${esc(p.id)}">
+    const hide = !!p.hidden;
+    return `<section class="card${done ? " donecard" : ""}${hide ? " hidden" : ""}" data-p="${esc(p.id)}">
       <div class="ch"><span class="av" style="background:${AV[i % AV.length]}">${esc(p.name.slice(0, 1).toUpperCase())}</span>
-        <h2>${esc(p.name)}</h2>${pill}<button class="more" data-act="person" aria-label="${esc(p.name)} bearbeiten">⋯</button></div>
+        <h2>${esc(p.name)}</h2>${pill}<button class="eye" data-act="eye" aria-pressed="${hide}" aria-label="Geschenke für ${esc(p.name)} ${hide ? "einblenden" : "ausblenden"}" title="${hide ? "Einblenden" : "Ausblenden"}">${hide ? EYE_OFF : EYE}</button><button class="more" data-act="person" aria-label="${esc(p.name)} bearbeiten">⋯</button></div>
       ${all.length ? `<ul>${list.map(g => giftRow(g)).join("")}</ul>` : `<p class="empty">Noch keine Idee</p>`}
       <form class="add" data-act="add"><input name="t" placeholder="Geschenk hinzufügen" aria-label="Geschenk für ${esc(p.name)} hinzufügen" autocomplete="off"><button aria-label="Hinzufügen">+</button></form>
     </section>`;
@@ -382,6 +396,8 @@ $("view").addEventListener("click", e => {
   if (a.dataset.act === "cycle") { const g = gifts.find(x => x.id === li.dataset.g); put("gifts", {...g, status: (g.status + 1) % 3}); }
   if (a.dataset.act === "edit") openGift(gifts.find(x => x.id === li.dataset.g));
   if (a.dataset.act === "person") openPerson(person(card.dataset.p));
+  if (a.dataset.act === "eye") { const p = person(card.dataset.p); put("people", {...p, hidden: !p.hidden}); }
+  if (a.dataset.act === "hidden") toast("Ausgeblendet – zum Ansehen das Auge bei der Person antippen");
 });
 $("view").addEventListener("submit", e => {
   e.preventDefault();
